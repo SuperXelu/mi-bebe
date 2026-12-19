@@ -267,6 +267,12 @@ const Store = {
       document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') this.syncAll(); });
       window.addEventListener('pageshow', e => { if (e.persisted) this.syncAll(); });
       window.addEventListener('online', () => this.syncAll());
+      // Otra pestaña de este navegador ha apuntado algo: se junta con lo que hay aquí
+      window.addEventListener('storage', e => {
+        if (this.scope !== 'local' || !e.key) return;
+        const path = Object.keys(this.docs).find(p => this.lsKey(p) === e.key);
+        if (path && this.pull(path)) this.emit('change', path);
+      });
     }
   },
 
@@ -289,10 +295,24 @@ const Store = {
   },
   get(path) { return this.docs[path] && this.docs[path].data; },
 
+  /** Modo local: recoge lo que otra pestaña haya guardado, para no pisarlo */
+  pull(path) {
+    const d = this.docs[path];
+    if (this.scope !== 'local' || !d) return false;
+    const raw = localStorage.getItem(this.lsKey(path));
+    if (!raw || raw === d.last) return false;
+    const T = DOC_TYPES[d.type];
+    try { d.data = T.merge(d.data, T.normalize(JSON.parse(raw).data)); } catch (_) { return false; }
+    d.last = raw; d.loaded = true;
+    return true;
+  },
+
   persist(path) {
     const d = this.docs[path];
     try {
-      localStorage.setItem(this.lsKey(path), JSON.stringify({ data: d.data, dirty: d.dirty }));
+      const raw = JSON.stringify({ data: d.data, dirty: d.dirty });
+      localStorage.setItem(this.lsKey(path), raw);
+      d.last = raw;
     } catch (e) {
       console.error('No se pudo guardar en el móvil', e);
       toast('⚠️ No queda sitio en el navegador: lo último no se ha guardado. Descarga una copia en ⚙️ Ajustes', { tone: 'err', ms: 8000 });
@@ -302,6 +322,7 @@ const Store = {
   /** Modifica un documento: fn(data) muta los datos. Se guarda y se programa la subida. */
   update(path, fn) {
     const d = this.docs[path];
+    this.pull(path);
     fn(d.data);
     d.rev++;
     d.dirty = true;
@@ -340,7 +361,7 @@ const Store = {
     const d = this.docs[path];
     const T = DOC_TYPES[d.type];
     // Modo «solo en este móvil»: el documento ya está guardado; no hace falta una segunda copia
-    if (this.scope === 'local' && d.loaded) { d.dirty = false; this.persist(path); return; }
+    if (this.scope === 'local' && d.loaded) { const other = this.pull(path); if (other || d.dirty) { d.dirty = false; this.persist(path); } if (other) this.emit('change', path); return; }
     for (let attempt = 0; attempt < 5; attempt++) {
       const rev0 = d.rev;
       const localSnap = d.data;
