@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mi Bebé · Guía paso a paso</title>
+<link rel="icon" href="icons/icon.svg">
+<style>
+:root { --bg:#f7f5f1; --card:#fff; --ink:#1d2733; --soft:#5c6875; --line:#e4dfd6; --blue:#2f6de0; --warn:#fdf0d9; --ok:#e5f5ee; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+main { max-width:760px; margin:0 auto; padding:16px 16px 60px; }
+.top { position:sticky; top:0; z-index:2; background:var(--bg); border-bottom:1px solid var(--line); padding:10px 16px; padding-top:max(10px,env(safe-area-inset-top)); }
+.top a { color:var(--blue); font-weight:700; text-decoration:none; }
+h1 { font-size:30px; line-height:1.2; margin:18px 0 6px; }
+h2 { font-size:24px; line-height:1.25; margin:44px 0 10px; padding-top:18px; border-top:3px solid var(--line); scroll-margin-top:50px; }
+h3 { font-size:19px; margin:26px 0 8px; scroll-margin-top:56px; }
+a { color:var(--blue); }
+.soft { color:var(--soft); }
+.box { border-radius:14px; padding:14px 16px; margin:14px 0; background:var(--card); border:1px solid var(--line); }
+.box.warn { background:var(--warn); border-color:#eed9ae; }
+.box.ok { background:var(--ok); border-color:#bfe3d1; }
+.box > :first-child { margin-top:0; } .box > :last-child { margin-bottom:0; }
+ol.pasos { list-style:none; counter-reset:p; padding:0; margin:12px 0; }
+ol.pasos > li { counter-increment:p; position:relative; padding:4px 0 14px 46px; }
+ol.pasos > li::before { content:counter(p); position:absolute; left:0; top:2px; width:32px; height:32px; border-radius:50%; background:var(--blue); color:#fff; font-weight:800; text-align:center; line-height:32px; }
+.btn { display:inline-block; padding:1px 9px; border-radius:8px; background:#e8eefb; color:#1c4cab; font-weight:700; }
+table { width:100%; border-collapse:collapse; background:var(--card); border-radius:12px; margin:12px 0; font-size:16px; }
+th,td { text-align:left; vertical-align:top; padding:9px 10px; border:1px solid var(--line); }
+th { background:#eeeae2; }
+td:first-child { font-weight:700; }
+figure { margin:16px auto; text-align:center; }
+figure img { width:250px; max-width:80%; border:1px solid #cfc9be; border-radius:20px; display:block; margin:0 auto; }
+figcaption { color:var(--soft); font-size:15px; margin-top:6px; }
+.dos { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; } .dos figure { flex:1 1 250px; }
+.indice a { display:block; padding:9px 0; border-bottom:1px solid var(--line); text-decoration:none; font-weight:600; }
+.indice a:last-child { border:0; }
+code { background:#eeeae2; border-radius:6px; padding:1px 6px; font-size:.95em; overflow-wrap:anywhere; }
+@media print {
+  body { background:#fff; font-size:11.5pt; } .top { display:none; } main { max-width:none; padding:0; }
+  h2 { break-after:avoid; } h3 { break-after:avoid; } li,.box,tr,figure { break-inside:avoid; } figure img { width:185px; }
+  * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+}
+</style>
+</head>
+<body>
+<div class="top"><a href="./">◀ Ir a la app</a></div>
+<main>
+<h1>👶 Mi Bebé<br>Guía paso a paso</h1>
+<p class="soft">Sin prisas y sin tecnicismos. Si ahora te reclama el bebé, deja la guía: no se rompe nada por hacerlo a medias.</p>
+
+<div class="box ok">
+<p><b>Lo mínimo para empezar (2 minutos)</b></p>
+<ol>
+<li>Pon el icono en tu móvil: <a href="#iphone">iPhone</a> · <a href="#android">Android</a></li>
+<li>Abre la app <b>desde ese icono</b>.</li>
+<li>Toca <span class="btn">Solo en este móvil</span>, escribe tu nombre y toca <span class="btn">Empezar</span>.</li>
+<li>Rellena los datos del bebé y toca <span class="btn">Guardar</span>. Ya está.</li>
+</ol>
+<p>No hace falta crear ninguna cuenta. Si más adelante queréis apuntar los dos, se puede pasar a compartida <b>sin perder nada</b>.</p>
+</div>
+
+<div class="box indice">
+<a href="#elegir">1. ¿Para uno o para los dos?</a>
+<a href="#solo">2. Empezar solo en este móvil</a>
+<a href="#usar">3. Usarla cada día</a>
+<a href="#copias">4. Copias de seguridad</a>
+<a href="#compartir">5. Compartirla con tu pareja</a>
+<a href="#problemas">6. Si algo no va bien</a>
+<a href="#icono">7. Poner el icono en iPhone y Android</a>
+</div>
+
+<h2 id="elegir">1. ¿Para uno o para los dos?</h2>
+<p>Al abrir la app verás cuatro botones:</p>
+<figure><img src="guia/01-bienvenida.jpg" alt="Pantalla de bienvenida con cuatro botones"><figcaption>La primera pantalla</figcaption></figure>
+<table>
+<tr><th>Botón</th><th>Cuándo usarlo</th></tr>
+<tr><td>📱 Solo en este móvil</td><td>Apunta una persona. Sin cuentas. <b>Si dudas, elige este.</b></td></tr>
+<tr><td>👨‍👩‍👧 Compartida entre dos móviles</td><td>Queréis apuntar los dos. Pide una cuenta gratis de GitHub, solo a uno de los dos.</td></tr>
+<tr><td>🔗 Tengo un enlace</td><td>Tu pareja ya la tiene compartida y te ha mandado un enlace.</td></tr>
+<tr><td>♻️ Recuperar una copia</td><td>Has cambiado de móvil y tienes un archivo de copia.</td></tr>
+</table>
+
+<h2 id="solo">2. Empezar solo en este móvil</h2>
+<div class="box warn"><p><b>⚠️ Primero el icono, después apuntar.</b> En iPhone, lo que apuntes en el navegador <b>no pasa</b> al icono. Pon antes el icono (<a href="#iphone">iPhone</a> · <a href="#android">Android</a>) y abre la app siempre desde ahí.</p></div>
+<ol class="pasos">
+<li>Abre la app desde su icono y toca <span class="btn">Solo en este móvil</span>.</li>
+<li>En <b>Tu nombre</b> escribe cómo quieres aparecer, por ejemplo <code>Mamá</code>.</li>
+<li>Toca <span class="btn">Empezar</span>.</li>
+<li>Rellena los datos del bebé con esta tabla y toca <span class="btn">Guardar</span>.</li>
+</ol>
+<table>
+<tr><th>Campo</th><th>Qué poner</th></tr>
+<tr><td>Nombre</td><td>El del bebé, o como le llaméis.</td></tr>
+<tr><td>Fecha de nacimiento</td><td>Si aún no ha nacido, la fecha prevista. <b>Acuérdate de cambiarla cuando nazca.</b></td></tr>
+<tr><td>Semanas de gestación</td><td>Déjalo <b>vacío</b>, salvo que naciera antes de la semana 37.</td></tr>
+<tr><td>Sexo</td><td>Solo sirve para las curvas de peso y altura de la OMS.</td></tr>
+<tr><td>Papá / Mamá</td><td>Vuestros nombres. Podéis dejar uno vacío.</td></tr>
+<tr><td>Icono</td><td>El que más os guste.</td></tr>
+</table>
+<div class="dos">
+<figure><img src="guia/02-solo.jpg" alt="Pantalla Solo en este móvil"><figcaption>Tu nombre y Empezar</figcaption></figure>
+<figure><img src="guia/03-bebe.jpg" alt="Formulario de datos del bebé"><figcaption>Los datos del bebé</figcaption></figure>
+</div>
+<p>Para corregirlos después: toca la <b>cara del bebé</b>, arriba a la izquierda, y luego <span class="btn">✏️ Editar actual</span>.</p>
+
+<h2 id="usar">3. Usarla cada día</h2>
+<p>Abajo tienes cinco botones. Con el primero basta para el día a día.</p>
+
+<h3>📝 Apuntar</h3>
+<div class="dos">
+<figure><img src="guia/04-apuntar.jpg" alt="Pantalla Apuntar"><figcaption>Lo rápido: un toque</figcaption></figure>
+<figure><img src="guia/05-detalle.jpg" alt="Botones con más detalle"><figcaption>Bajando: lo demás</figcaption></figure>
+</div>
+<table>
+<tr><th>Para apuntar</th><th>Haz esto</th></tr>
+<tr><td>Pañal</td><td>Toca Pipí, Caca o Ambos.</td></tr>
+<tr><td>Biberón</td><td>Elige Materna o Fórmula, ajusta los ml con − y + (o toca el número y escríbelo) y toca Apuntar.</td></tr>
+<tr><td>Pecho</td><td>Toca el lado al empezar: se pone un cronómetro. Al acabar, páralo.</td></tr>
+<tr><td>Sueño</td><td>Toca <b>Empieza a dormir</b> y, cuando despierte, <b>Se ha despertado</b>.</td></tr>
+<tr><td>Un sueño que se olvidó</td><td>Baja y toca <b>Sueño pasado</b>.</td></tr>
+<tr><td>Baño, peso, medidas, medicina, extracción</td><td>Están más abajo, en <b>Con más detalle</b>.</td></tr>
+</table>
+<div class="box">
+<p><b>¿Fue hace un rato?</b> Cambia primero la hora arriba, en <b>¿Cuándo?</b>: toca 5', 10', 15'… o pon la hora. Con <span class="btn">Ahora</span> vuelve a la hora actual.</p>
+<p><b>¿Te has equivocado?</b> Más abajo, en <b>Lo último apuntado</b>, toca el registro para corregirlo o borrarlo.</p>
+</div>
+<figure><img src="guia/06-sueno.jpg" alt="Formulario de sueño pasado"><figcaption>Apuntar un sueño que se olvidó</figcaption></figure>
+
+<h3>☀️ El día · 📊 Gráficas · 🩺 Salud · ☰ Más</h3>
+<table>
+<tr><th>Botón</th><th>Qué encontrarás</th></tr>
+<tr><td>El día</td><td>Lo apuntado cada día, semana o mes, y una idea de cuándo tocará la próxima siesta.</td></tr>
+<tr><td>Gráficas</td><td>Tomas, pañales, sueño y peso. <b>Exportar informe a PDF</b> viene bien para el pediatra.</td></tr>
+<tr><td>Salud</td><td>Medicinas, vacunas, citas y percentiles de la OMS.</td></tr>
+<tr><td>Más</td><td>Banco de leche, plan de permisos y lista de regalos.</td></tr>
+</table>
+<div class="dos">
+<figure><img src="guia/07-dia.jpg" alt="Pantalla El día"><figcaption>El día</figcaption></figure>
+<figure><img src="guia/08-graficas.jpg" alt="Pantalla Gráficas"><figcaption>Gráficas</figcaption></figure>
+</div>
+<div class="box warn">
+<p><b>La próxima siesta es una orientación, no una orden.</b> Falla a veces. Mandan el hambre y las señales de sueño del bebé: no le mantengas despierto ni retrases una toma por lo que diga la app.</p>
+<p>La app <b>no detecta problemas de salud</b>. Si el bebé tiene fiebre, come mal, está muy adormilado o cuesta despertarlo, consulta al pediatra o a urgencias sin esperar.</p>
+</div>
+
+<h2 id="copias">4. Copias de seguridad</h2>
+<p>Si la usas <b>solo en un móvil</b>, lo apuntado está únicamente ahí. Si el móvil se pierde y no hay copia, no se puede recuperar. Haz una copia a la semana: la app te avisa.</p>
+<h3>Hacer una copia</h3>
+<ol class="pasos">
+<li>Toca la rueda <b>⚙️</b>, arriba a la derecha.</li>
+<li>Toca <span class="btn">⬇️ Descargar copia (.json)</span>.</li>
+<li><b>Comprueba que está guardada</b>, buscando un archivo que empiece por <code>mi-bebe_</code>:
+<br>· <b>iPhone:</b> app <b>Archivos</b>, normalmente en <b>Descargas</b>. Si al descargar se abre una ventana para compartir, elige <b>Guardar en Archivos</b>.
+<br>· <b>Android:</b> app <b>Archivos</b>, carpeta <b>Descargas</b>.</li>
+<li>Guárdala también <b>fuera del móvil</b>: envíatela por correo o súbela a tu nube.</li>
+</ol>
+<h3>Recuperarla en un móvil nuevo</h3>
+<ol class="pasos">
+<li>Pon el icono y abre la app desde él.</li>
+<li>Toca <span class="btn">♻️ Recuperar una copia</span>.</li>
+<li>Escribe tu nombre, elige el archivo y toca <span class="btn">Empezar</span>.</li>
+</ol>
+<div class="dos">
+<figure><img src="guia/09-ajustes.jpg" alt="Pantalla de Ajustes"><figcaption>Ajustes: aquí se hacen las copias</figcaption></figure>
+<figure><img src="guia/10-recuperar.jpg" alt="Pantalla Recuperar una copia"><figcaption>Recuperar una copia</figcaption></figure>
+</div>
+<p>Cada copia guarda <b>un bebé</b>, con sus fotos de regalos. Si tienes gemelos o más hijos, haz una por cada uno.</p>
+<div class="box warn"><p><b>⚠️ Botón rojo «Desconectar este móvil».</b> Si la usas solo en un móvil, <b>borra todo</b>. No lo toques sin tener una copia.</p></div>
+
+<h2 id="compartir">5. Compartirla con tu pareja</h2>
+<p>Los dos apuntáis y los dos lo veis. Los datos se guardan en un sitio <b>privado y vuestro</b> en GitHub, una web gratuita para guardar archivos.</p>
+<div class="box">
+<p><b>Antes de empezar</b></p>
+<ul>
+<li>Lo hace <b>solo uno de los dos</b>. El otro recibirá un enlace.</li>
+<li>Son unos 10 minutos, una sola vez. Mejor con el bebé dormido y <b>en un ordenador</b> para los pasos A, B y C.</li>
+<li>GitHub está en inglés. Aquí tienes escrito lo que pone en cada botón. Su aspecto puede cambiar un poco.</li>
+<li><b>¿Ya la usas en tu móvil?</b> Haz antes una copia (parte 4). Lo apuntado se conserva.</li>
+</ul>
+</div>
+
+<h3>A. Crear la cuenta de GitHub</h3>
+<ol class="pasos">
+<li>Entra en <a href="https://github.com/signup">github.com/signup</a>. Si ya tienes cuenta, pasa al punto B.</li>
+<li>Sigue lo que te pide: correo, contraseña y nombre de usuario. También puedes usar <span class="btn">Continue with Google</span>.</li>
+<li>Confirma tu correo con el mensaje que te envían.</li>
+<li>Apunta tu <b>nombre de usuario</b>: lo necesitarás después.</li>
+</ol>
+
+<h3>B. Crear el sitio privado para los datos</h3>
+<ol class="pasos">
+<li>Entra en <a href="https://github.com/new">github.com/new</a>.</li>
+<li>Rellénalo así:</li>
+</ol>
+<table>
+<tr><th>En pantalla pone</th><th>Tú pones</th></tr>
+<tr><td>Repository name</td><td><code>mi-bebe-datos</code> (igual, en minúsculas y con guiones)</td></tr>
+<tr><td>Description</td><td>Nada</td></tr>
+<tr><td>Visibility: Public / Private</td><td>⚠️ <b>Private</b></td></tr>
+<tr><td>Add README</td><td>Actívalo (<b>On</b>)</td></tr>
+<tr><td>Lo demás</td><td>Como está</td></tr>
+</table>
+<ol class="pasos" style="counter-reset:p 2">
+<li>Baja del todo y pulsa <span class="btn">Create repository</span>.</li>
+<li><b>Comprueba</b> que arriba pone <b>mi-bebe-datos</b> y al lado <b>Private</b>. Si sale un error 404, no se llegó a crear: repite este punto.</li>
+</ol>
+<p class="soft">Si lo pones público por error, la app no te dejará usarlo. Es una protección.</p>
+
+<h3>C. Crear la llave (GitHub la llama «token»)</h3>
+<p>Es una clave larga que permite a la app guardar datos <b>solo</b> en ese sitio.</p>
+<ol class="pasos">
+<li>Pulsa tu foto, arriba a la derecha, y después <span class="btn">Settings</span>.</li>
+<li>En el menú de la izquierda, abajo del todo, pulsa <span class="btn">Developer settings</span>.</li>
+<li>Pulsa <span class="btn">Personal access tokens</span> y luego <span class="btn">Fine-grained tokens</span>.</li>
+<li>Pulsa <span class="btn">Generate new token</span> y rellénalo así:</li>
+</ol>
+<table>
+<tr><th>En pantalla pone</th><th>Tú pones</th></tr>
+<tr><td>Token name</td><td><code>mi-bebe</code></td></tr>
+<tr><td>Expiration</td><td>La fecha más lejana que te deje. <b>Apúntala en el calendario</b>: ese día habrá que hacer una llave nueva.</td></tr>
+<tr><td>Resource owner</td><td>Tu usuario (ya sale puesto)</td></tr>
+<tr><td>Repository access</td><td><b>Only select repositories</b> y, en la lista, <b>mi-bebe-datos</b></td></tr>
+<tr><td>Permissions</td><td>En los permisos del repositorio, busca <b>Contents</b> y ponlo en <b>Read and write</b>. Si no lo ves, mira si hay un botón para añadir permisos.</td></tr>
+</table>
+<ol class="pasos" style="counter-reset:p 4">
+<li>Pulsa <span class="btn">Generate token</span>.</li>
+<li>Copia la clave que aparece. Empieza por <code>github_pat_</code>. <b>GitHub solo la enseña una vez</b>: no cierres la página hasta acabar el punto D.</li>
+</ol>
+<div class="box warn"><p><b>⚠️ Trátala como la llave de casa.</b> No se la mandes a nadie, ni a tu pareja ni a quien te pasó la app. Para pasarla de tu ordenador a tu móvil, usa tu gestor de contraseñas o una nota privada y bórrala después.</p></div>
+
+<h3>D. Ponerla en la app</h3>
+<ol class="pasos">
+<li>Abre la app <b>desde su icono</b>.</li>
+<li>Si es la primera vez, toca <span class="btn">Compartida entre dos móviles</span>. Si ya la usabas, entra en <b>⚙️</b> y toca <span class="btn">Compartir con otro móvil</span>.</li>
+<li>Rellena los campos:</li>
+</ol>
+<table>
+<tr><th>Campo</th><th>Qué poner</th></tr>
+<tr><td>Tu usuario de GitHub</td><td>El del punto A. No es tu correo.</td></tr>
+<tr><td>Repositorio privado de datos</td><td>Ya pone <code>mi-bebe-datos</code>. No lo toques.</td></tr>
+<tr><td>Token de acceso</td><td>Pega la clave del punto C.</td></tr>
+<tr><td>Tu nombre</td><td>Por ejemplo, <code>Papá</code>.</td></tr>
+<tr><td>Contraseña familiar (dos veces)</td><td>Invéntate una <b>nueva</b>, larga, que no uses en otro sitio. La usaréis los dos.</td></tr>
+</table>
+<ol class="pasos" style="counter-reset:p 3">
+<li>Toca <span class="btn">Conectar</span>.</li>
+<li>Si es la primera vez, rellena los datos del bebé.</li>
+<li>Espera a que arriba salga <b>✓ y la hora</b>. Eso significa que está guardado.</li>
+</ol>
+<figure><img src="guia/11-github.jpg" alt="Formulario para compartir"><figcaption>Los campos que hay que rellenar</figcaption></figure>
+
+<h3>E. Conectar el móvil de tu pareja</h3>
+<p>Tu pareja <b>no necesita</b> cuenta de GitHub ni la clave larga.</p>
+<ol class="pasos">
+<li><b>En tu móvil:</b> entra en <b>⚙️</b>, toca <span class="btn">📲 Conectar otro móvil</span> y luego <span class="btn">Copiar</span>.</li>
+<li>Mándale el enlace por un chat <b>solo entre vosotros</b>. Dile la contraseña familiar de viva voz, no en el mismo chat.</li>
+<li><b>En su móvil:</b> poned primero el icono con <a href="./">el enlace normal de la app</a> (parte 7) y abridla desde él.</li>
+<li>Toca <span class="btn">🔗 Tengo un enlace</span>, pega el enlace que le mandaste y toca <span class="btn">Usar enlace</span>.</li>
+<li>Escribe su nombre y la contraseña familiar, y toca <span class="btn">Conectar este móvil</span>.</li>
+<li>Probadlo: apuntad un pañal en un móvil y mirad si sale en el otro. Tarda hasta un minuto.</li>
+</ol>
+<div class="dos">
+<figure><img src="guia/12-enlace.jpg" alt="Ventana Conectar otro móvil"><figcaption>En tu móvil: Copiar</figcaption></figure>
+<figure><img src="guia/13-tengo.jpg" alt="Pantalla Tengo un enlace"><figcaption>En el suyo: pegar</figcaption></figure>
+<figure><img src="guia/14-unirse.jpg" alt="Pantalla Unirse"><figcaption>Nombre y contraseña</figcaption></figure>
+</div>
+
+<h2 id="problemas">6. Si algo no va bien</h2>
+<table>
+<tr><th>Qué pasa</th><th>Qué hacer</th></tr>
+<tr><td>Abro el icono y está vacía</td><td>Seguramente apuntaste en el navegador y no en el icono. Abre la web en ese mismo navegador, descarga una copia en ⚙️ y recupérala desde el icono.</td></tr>
+<tr><td>«No encuentro el repositorio»</td><td>Revisa el usuario (no el correo), el nombre <code>mi-bebe-datos</code> y que lo elegiste al crear la llave.</td></tr>
+<tr><td>«El repositorio es PÚBLICO»</td><td>Crea otro con otro nombre y márcalo como <b>Private</b>.</td></tr>
+<tr><td>«No tiene permiso de escritura»</td><td>La llave no tiene <b>Contents</b> en <b>Read and write</b>. Crea otra.</td></tr>
+<tr><td>Funcionaba y ahora dice que el token no vale o ha caducado</td><td>Mira aquí abajo «Renovar la llave». Lo apuntado sigue en el móvil.</td></tr>
+<tr><td>Dice que no hay conexión</td><td>Sigue apuntando. Se subirá solo cuando vuelva internet.</td></tr>
+<tr><td>Olvidé la contraseña familiar</td><td>No se puede recuperar, pero los datos siguen en GitHub. Haz los pasos de «Renovar la llave» y pon una nueva.</td></tr>
+<tr><td>No veo los cambios de mi pareja</td><td>Espera un minuto con la app abierta, o entra en ⚙️ y toca <b>Sincronizar ahora</b>.</td></tr>
+</table>
+<h3 id="renovar">Renovar la llave</h3>
+<ol class="pasos">
+<li>Haz una copia en <b>⚙️ → Descargar copia</b>, por si acaso.</li>
+<li>Crea una llave nueva en GitHub (parte 5, punto C).</li>
+<li>En la app: <b>⚙️ → 🔒 Bloquear ahora</b>. En la pantalla que sale, toca <span class="btn">Configurar de nuevo este móvil</span> y confirma. Si ya estás en la pantalla de la contraseña, empieza por ese botón.</li>
+<li>Toca <span class="btn">Compartida entre dos móviles</span> y rellena lo mismo que la primera vez, con la llave nueva.</li>
+<li>En el otro móvil: el mismo paso 3 y después <span class="btn">Tengo un enlace</span>, con un enlace nuevo (parte 5, punto E).</li>
+</ol>
+<p class="soft">No uses «Desconectar este móvil» para esto: borra lo que aún no se haya subido.</p>
+
+<h2 id="icono">7. Poner el icono en iPhone y Android</h2>
+<p>Así la abres como cualquier otra app. Los pasos son para <b>Chrome</b>.</p>
+<div class="box warn"><p><b>Si te han mandado el enlace por WhatsApp</b> y se abre en otro sitio: copia el enlace, abre Chrome y pégalo arriba, donde se escriben las direcciones.</p></div>
+
+<h3 id="iphone">🍎 iPhone con Chrome</h3>
+<ol class="pasos">
+<li>Abre la web de la app en <b>Chrome</b>. Si estás leyendo la guía, toca arriba <b>◀ Ir a la app</b>.</li>
+<li>Toca el botón <b>Compartir</b>, a la derecha de la dirección: un cuadrado con una flecha hacia arriba.</li>
+<li>Baja por la lista y toca <span class="btn">Añadir a pantalla de inicio</span>.</li>
+<li>Deja el nombre <b>Mi Bebé</b> y toca <span class="btn">Añadir</span>.</li>
+<li>Cierra Chrome y abre la app <b>desde el icono nuevo</b>.</li>
+</ol>
+<p class="soft">¿No sale esa opción? Actualiza Chrome, o haz lo mismo con Safari, que también tiene el botón Compartir.</p>
+
+<h3 id="android">🤖 Android con Chrome</h3>
+<ol class="pasos">
+<li>Abre la web de la app en <b>Chrome</b>. Si estás leyendo la guía, toca arriba <b>◀ Ir a la app</b>.</li>
+<li>Toca los <b>tres puntos ⋮</b>, arriba a la derecha.</li>
+<li>Toca <span class="btn">Instalar y crear acceso directo</span>. En algunos móviles pone «Añadir a pantalla de inicio» o «Instalar aplicación».</li>
+<li>Si te da a elegir, toca <b>Instalar</b>. Si no, <b>Crear acceso directo</b>.</li>
+<li>Deja el nombre <b>Mi Bebé</b> y confirma.</li>
+<li>Cierra Chrome y abre la app <b>desde el icono nuevo</b>.</li>
+</ol>
+<div class="box ok"><p><b>¿Ya tienes el icono?</b> Vuelve a la <a href="#solo">parte 2</a> y empieza. ¡Enhorabuena por el bebé! 💙</p></div>
+<p class="soft">Mi Bebé no es un producto médico y no sustituye al pediatra. Los pasos del icono y de GitHub siguen sus ayudas oficiales, consultadas en diciembre de 2026.</p>
+</main>
+</body>
+</html>

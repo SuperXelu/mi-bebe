@@ -186,6 +186,7 @@ const Gate = {
       ${opt('o-share', '👨‍👩‍👧', 'Compartida entre dos móviles', 'Los dos apuntáis a la vez. Pide una cuenta gratis de GitHub y unos 10 minutos.')}
       ${opt('o-link', '🔗', 'Tengo un enlace', 'Tu pareja ya la usa y te ha enviado un enlace.')}
       ${opt('o-copy', '♻️', 'Recuperar una copia', 'Tienes un archivo .json descargado de la app.')}
+      <a class="btn btn-block mt" href="guia.html" style="text-align:center;text-decoration:none;color:inherit">📖 Guía paso a paso</a>
       <p class="tiny muted center" style="margin:14px 0 0">No es un producto médico ni sustituye al pediatra. Quien te ha pasado la app no puede ver tus datos.</p>`,
     g => {
       $('#o-local', g).onclick = () => this.local();

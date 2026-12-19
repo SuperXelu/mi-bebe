@@ -70,7 +70,7 @@ button { cursor: pointer; }
 .row-wrap { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .row-end { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
-.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
 .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 
 /* ---------- Cabecera ---------- */
@@ -494,3 +494,5 @@ html.dark { --c-nap: #8b93e8; }
 .gate-note ul { margin: 6px 0 0; padding-left: 18px; }
 .gate-note li { margin-bottom: 5px; }
 .copy-due { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: color-mix(in srgb, var(--warn) 14%, var(--card)); }
+/* Las fechas no se salen de su tarjeta en pantallas estrechas */
+.input[type="date"] { min-width: 0; max-width: 100%; }
